@@ -161,7 +161,7 @@ function renderUcapan(items) {
 async function loadUcapan() {
   if (RSVP_API_URL) {
     try {
-      const res = await fetch(RSVP_API_URL);
+      const res = await fetch(RSVP_API_URL, { method: 'GET', redirect: 'follow' });
       const data = await res.json();
       if (Array.isArray(data)) {
         renderUcapan(data.slice().reverse());
