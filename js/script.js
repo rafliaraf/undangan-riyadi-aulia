@@ -281,3 +281,60 @@ document.getElementById('rsvpForm').addEventListener('submit', (e) => {
     });
   }
 })();
+
+// ============================================================
+// Gallery Lightbox
+// ============================================================
+(function initGalleryLightbox() {
+  const galeriGrid = document.getElementById('galeriGrid');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCounter = document.getElementById('lightboxCounter');
+  const lbClose = document.getElementById('lightboxClose');
+  const lbPrev = document.getElementById('lightboxPrev');
+  const lbNext = document.getElementById('lightboxNext');
+  if (!galeriGrid || !lightbox) return;
+
+  let photos = [];
+  let currentIndex = 0;
+
+  function showPhoto(index) {
+    if (!photos.length) return;
+    currentIndex = (index + photos.length) % photos.length;
+    lbImg.src = photos[currentIndex];
+    lbCounter.textContent = `${currentIndex + 1} / ${photos.length}`;
+  }
+
+  function openLightbox(src) {
+    const imgs = Array.from(galeriGrid.querySelectorAll('.galeri__track img'));
+    const half = Math.ceil(imgs.length / 2);
+    photos = imgs.slice(0, half).map((img) => img.getAttribute('src'));
+    const idx = photos.indexOf(src);
+    showPhoto(idx >= 0 ? idx : 0);
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  galeriGrid.addEventListener('click', (e) => {
+    const img = e.target.closest('img');
+    if (img) openLightbox(img.getAttribute('src'));
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', () => showPhoto(currentIndex - 1));
+  lbNext.addEventListener('click', () => showPhoto(currentIndex + 1));
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+    if (e.key === 'ArrowRight') showPhoto(currentIndex + 1);
+  });
+})();
