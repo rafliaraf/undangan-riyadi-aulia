@@ -221,6 +221,8 @@ document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
     statusEl.textContent = 'Terima kasih! Konfirmasi kehadiran Anda telah tercatat.';
     statusEl.hidden = false;
   }
+  const noteEl = form.querySelector('.rsvp__note');
+  if (noteEl) noteEl.hidden = true;
   form.reset();
 });
 
