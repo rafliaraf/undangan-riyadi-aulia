@@ -61,7 +61,6 @@ function render(data) {
           <p class="acara__time">Pukul ${ev.time}</p>
           <p class="acara__venue">${ev.venueName}</p>
           <p class="acara__address">${ev.address}</p>
-          ${ev.mapsUrl ? `<a href="${ev.mapsUrl}" target="_blank" rel="noopener">Lihat Lokasi</a>` : ''}
         </div>
       `).join('')}
     </div>
