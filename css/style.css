@@ -304,10 +304,17 @@ section, .footer{ padding: 4.5rem 1.6rem; position:relative; }
   width: 210px;
   height: 280px;
   object-fit: cover;
+  object-position: center 20%;
   border-radius: 10px;
   border: 1px solid rgba(201, 166, 70, 0.45);
   flex-shrink: 0;
   cursor: pointer;
+}
+@media (max-width: 767px) {
+  .galeri__track img {
+    width: 170px;
+    height: 230px;
+  }
 }
 @keyframes galeriScroll {
   0% { transform: translateX(0); }

@@ -49,23 +49,11 @@ function render(data) {
     </div>
   `).join('');
 
-  // ---- Detail Acara ----
-  // Hierarki disengaja: acara utama (akad/resepsi) tampil lebih besar & menonjol;
-  // acara pendamping (syukuran, midodareni, dll — ditandai bukan 'akad'/'resepsi')
-  // tampil sebagai catatan sekunder di atasnya, bukan kartu identik.
-  const mainEvents = data.events.filter(ev => ev.key === 'akad' || ev.key === 'resepsi');
-  const sideEvents = data.events.filter(ev => ev.key !== 'akad' && ev.key !== 'resepsi');
-
+  // ---- Detail Acara (semua acara tampil setara & rapi) ----
   const acaraList = document.getElementById('acaraList');
   acaraList.innerHTML = `
-    ${sideEvents.map(ev => `
-      <div class="acara__pre">
-        <span class="acara__pre-label">${ev.label}</span>
-        <span class="acara__pre-detail">${ev.dateLabel} · pukul ${ev.time}</span>
-      </div>
-    `).join('')}
     <div class="acara__main">
-      ${mainEvents.map((ev, i) => `
+      ${data.events.map((ev, i) => `
         <div class="acara__card">
           <span class="acara__num">${String(i + 1).padStart(2, '0')}</span>
           <h4>${ev.label}</h4>
