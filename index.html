@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Pernikahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ======== COVER / GERBANG PEMBUKA ======== -->
+<section id="cover" class="cover">
+  <div class="cover__frame">
+    <img class="cover__arch" src="assets/svg/sunda-arch.svg" alt="" aria-hidden="true">
+    <div class="cover__photo"><img id="coverPhoto" src="" alt=""></div>
+  </div>
+  <div class="cover__content">
+    <p class="label-script">Undangan Pernikahan</p>
+    <h1 class="couple-names" id="cover-names">Riyadi <span>&amp;</span> Aulia</h1>
+    <div class="cover__rule"></div>
+    <p class="cover__to">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <p class="cover__guest" id="guest-name">Tamu Undangan</p>
+    <button class="btn-open" id="btnOpen">Buka Undangan</button>
+  </div>
+</section>
+
+<div id="mainContent" class="main-content" hidden>
+
+  <!-- ======== HERO ======== -->
+  <section id="hero" class="hero">
+    <div class="hero__frame">
+      <img class="hero__arch" src="assets/svg/sunda-arch.svg" alt="" aria-hidden="true">
+      <img id="heroPhoto" class="hero__photo" src="" alt="Foto mempelai">
+    </div>
+    <p class="label-script">The Wedding of</p>
+    <h2 class="couple-names couple-names--hero" id="hero-names">Riyadi &amp; Aulia</h2>
+    <p class="hero__date" id="hero-date">23 Maret 2027</p>
+  </section>
+
+  <!-- ======== COUNTDOWN ======== -->
+  <section id="countdown" class="countdown">
+    <p class="countdown__intro">Hitungan mundur menuju hari<br>kami melangkah ke jenjang pernikahan</p>
+    <div class="countdown__grid" id="countdownGrid">
+      <div class="countdown__box"><span id="cd-days">00</span><small>Hari</small></div>
+      <div class="countdown__sep">/</div>
+      <div class="countdown__box"><span id="cd-hours">00</span><small>Jam</small></div>
+      <div class="countdown__sep">/</div>
+      <div class="countdown__box"><span id="cd-mins">00</span><small>Menit</small></div>
+      <div class="countdown__sep">/</div>
+      <div class="countdown__box"><span id="cd-secs">00</span><small>Detik</small></div>
+    </div>
+  </section>
+
+  <!-- ======== MEMPELAI ======== -->
+  <section id="mempelai" class="mempelai">
+    <p class="label-script">Dengan penuh sukacita</p>
+    <div class="mempelai__grid">
+      <div class="mempelai__card">
+        <div class="mempelai__photo"><img id="groomPhoto" src="" alt="Mempelai Pria"></div>
+        <h3 id="groomName">Riyadi</h3>
+        <p id="groomOrder" class="mempelai__order"></p>
+        <p id="groomParents" class="mempelai__parents"></p>
+      </div>
+      <div class="mempelai__ampersand" aria-hidden="true">&amp;</div>
+      <div class="mempelai__card">
+        <div class="mempelai__photo"><img id="bridePhoto" src="" alt="Mempelai Wanita"></div>
+        <h3 id="brideName">Aulia Dwi Agustin</h3>
+        <p id="brideOrder" class="mempelai__order"></p>
+        <p id="brideParents" class="mempelai__parents"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== OUR STORY ======== -->
+  <section id="story" class="story">
+    <h2 class="section-title">Perjalanan Kami</h2>
+    <div class="story__timeline" id="storyTimeline"></div>
+    <img class="story__wayang" src="assets/svg/sunda-ornament.svg" alt="" aria-hidden="true">
+  </section>
+
+  <!-- ======== DOA PENGANTIN ======== -->
+  <section id="doa" class="doa">
+    <p class="label-script">Do'a Untuk Pengantin</p>
+    <p class="doa__arabic" dir="rtl" lang="ar">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+    <p class="doa__translation">"Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, dan mengumpulkan kalian berdua dalam kebaikan"</p>
+    <p class="doa__source">[HR. Abu Daud]</p>
+  </section>
+
+  <!-- ======== DETAIL ACARA ======== -->
+  <section id="acara" class="acara">
+    <h2 class="section-title section-title--light">Insya Allah akan diselenggarakan pada</h2>
+    <div class="acara__list" id="acaraList"></div>
+    <div class="acara__map-wrap">
+      <div class="acara__map-box">
+        <iframe
+          class="acara__map"
+          title="Peta Lokasi Kediaman Mempelai Wanita"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Ciwaas+Depok+2,+Sukahurip,+Tamansari,+Kota+Tasikmalaya&t=&z=16&ie=UTF8&iwloc=A&output=embed">
+        </iframe>
+        <svg class="acara__map-pin" viewBox="0 0 24 34" fill="none" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 22 12 22s12-13 12-22c0-6.63-5.37-12-12-12z" fill="#D93025"/>
+          <circle cx="12" cy="12" r="4.5" fill="#8C1D18"/>
+        </svg>
+      </div>
+      <a class="acara__map-btn" href="https://maps.app.goo.gl/no1PKsVui1SRzChX6" target="_blank" rel="noopener">Gunakan Google Maps</a>
+    </div>
+  </section>
+
+  <!-- ======== GALERI ======== -->
+  <section id="galeri" class="galeri">
+    <h2 class="section-title">Galeri</h2>
+    <div class="galeri__grid" id="galeriGrid"></div>
+  </section>
+
+  <!-- ======== RSVP ======== -->
+  <section id="rsvp" class="rsvp">
+    <h2 class="section-title">Konfirmasi Kehadiran</h2>
+    <form class="rsvp__form" id="rsvpForm">
+      <label class="rsvp__label">Nama
+        <input type="text" name="nama" placeholder="Contoh: Budi Santoso &amp; Keluarga" required>
+      </label>
+      <label class="rsvp__label">Konfirmasi Kehadiran
+        <div class="rsvp__select-wrap">
+          <select name="kehadiran" required>
+            <option value="" disabled selected>Pilih status kehadiran...</option>
+            <option value="hadir">Ya, Saya Berkenan Hadir</option>
+            <option value="tidak_hadir">Maaf, Belum Bisa Hadir</option>
+          </select>
+          <svg class="rsvp__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </label>
+      <label class="rsvp__label">Ucapan &amp; Doa
+        <textarea name="pesan" rows="3" placeholder="Tuliskan ucapan &amp; doa terbaik..."></textarea>
+      </label>
+      <button type="submit" class="btn-submit" id="rsvpSubmit">Kirim</button>
+      <p class="rsvp__status" id="rsvpStatus" hidden></p>
+      <p class="rsvp__note">* Terima kasih atas konfirmasi kehadiran Anda</p>
+    </form>
+  </section>
+
+  <!-- ======== WEDDING GIFT ======== -->
+  <section id="gift" class="gift">
+    <h2 class="section-title">Tanda Kasih</h2>
+    <p class="gift__note" id="giftNote"></p>
+    <div class="gift__list" id="giftList"></div>
+  </section>
+
+  <!-- ======== UCAPAN & DOA ======== -->
+  <section id="ucapan" class="ucapan">
+    <h2 class="section-title">Ucapan &amp; Doa</h2>
+    <div class="ucapan__list" id="ucapanList">
+      <p class="ucapan__empty">Jadilah yang pertama mengirimkan ucapan &amp; doa 💌</p>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <div class="footer__ornament" aria-hidden="true"></div>
+    <p class="footer__closing">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <p class="eyebrow-script footer__salam">Wassalamu'alaikum Wr. Wb.</p>
+    <h3 class="couple-names couple-names--footer" id="footer-names">Riyadi &amp; Aulia</h3>
+    <p class="footer__date">23 Maret 2027</p>
+    <p class="footer__hashtag" id="footerHashtag" hidden></p>
+  </footer>
+
+</div>
+
+<div id="ytPlayer" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;bottom:0;left:0;" aria-hidden="true"></div>
+<button id="musicToggle" class="music-toggle" type="button" aria-label="Putar atau jeda musik latar" title="Musik Latar" hidden>
+  <span class="music-toggle__icon" aria-hidden="true">♪</span>
+</button>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

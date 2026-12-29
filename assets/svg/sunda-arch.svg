@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" fill="none">
+  <!-- Outer delicate gold arch -->
+  <path d="M22 365 V145 C22 72 78 24 150 24 C222 24 278 72 278 145 V365" stroke="#c9a646" stroke-width="1.5" opacity="0.85"/>
+  <path d="M30 365 V148 C30 82 82 34 150 34 C218 34 270 82 270 148 V365" stroke="#ddc37a" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.6"/>
+  <!-- Sundanese Siger-inspired crown motif at apex -->
+  <path d="M150 8 L158 22 L172 18 L162 30 L150 26 L138 30 L128 18 L142 22 Z" fill="#c9a646" opacity="0.9"/>
+  <circle cx="150" cy="6" r="2.5" fill="#ddc37a"/>
+  <!-- Left & right floral/jasmine (melati) accents -->
+  <circle cx="115" cy="30" r="2" fill="#ddc37a" opacity="0.75"/>
+  <circle cx="185" cy="30" r="2" fill="#ddc37a" opacity="0.75"/>
+  <path d="M18 355 H282" stroke="#c9a646" stroke-width="1" opacity="0.5"/>
+</svg>

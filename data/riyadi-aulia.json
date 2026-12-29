@@ -1,0 +1,77 @@
+{
+  "slug": "riyadi-aulia",
+  "groom": {
+    "name": "Riyadi",
+    "order": "Putra ke-4 dari 4 bersaudara",
+    "parents": "Bapak Tego & Ibu Rahayu"
+  },
+  "bride": {
+    "name": "Aulia Dwi Agustin",
+    "order": "Putri ke-3 dari 3 bersaudara",
+    "parents": "Bapak Asep Gunawan & Ibu Elis Sumarni"
+  },
+  "weddingDate": "2027-03-23T09:00:00+07:00",
+  "openingQuote": "",
+  "hashtag": "",
+  "dressCode": "",
+  "ourStory": [
+    { "date": "Pertengahan 2023", "text": "Kami pertama kali bertemu di tempat kami bekerja, di Bogor." },
+    { "date": "10 Januari 2024", "text": "Seiring waktu saling mengenal dan semakin dekat, kami memutuskan untuk menjalin hubungan." },
+    { "date": "15 September 2025", "text": "Melalui momen lamaran, kami memantapkan langkah ke tahap yang lebih serius." },
+    { "date": "23 Maret 2027", "text": "Atas izin Allah SWT dan restu keluarga besar, kami meresmikan ikatan suci menuju kehidupan baru." }
+  ],
+  "events": [
+    {
+      "key": "syukuran",
+      "label": "Syukuran Pernikahan",
+      "date": "2027-03-21",
+      "dateLabel": "Minggu, 21 Maret 2027",
+      "time": "08.00 WIB s/d selesai",
+      "venueName": "Kediaman Mempelai Wanita",
+      "address": "Ciwaas Depok 2 Rt.2/Rw.7 Kel. Sukahurip Kec. Tamansari, Kota Tasikmalaya",
+      "mapsUrl": "https://maps.app.goo.gl/no1PKsVui1SRzChX6"
+    },
+    {
+      "key": "akad",
+      "label": "Akad Nikah",
+      "date": "2027-03-23",
+      "dateLabel": "Selasa, 23 Maret 2027",
+      "time": "09.00 WIB s/d selesai",
+      "venueName": "Kediaman Mempelai Wanita",
+      "address": "Ciwaas Depok 2 Rt.2/Rw.7 Kel. Sukahurip Kec. Tamansari, Kota Tasikmalaya",
+      "mapsUrl": ""
+    },
+    {
+      "key": "resepsi",
+      "label": "Resepsi",
+      "date": "2027-03-23",
+      "dateLabel": "Selasa, 23 Maret 2027",
+      "time": "10.00 WIB s/d selesai",
+      "venueName": "Kediaman Mempelai Wanita",
+      "address": "Ciwaas Depok 2 Rt.2/Rw.7 Kel. Sukahurip Kec. Tamansari, Kota Tasikmalaya",
+      "mapsUrl": ""
+    }
+  ],
+  "gallery": [
+    "assets/img/modern/hero-cover.jpg",
+    "assets/img/adat/adat-01.jpg",
+    "assets/img/adat/adat-02.jpg",
+    "assets/img/adat/adat-03.jpg",
+    "assets/img/modern/couple-01.jpg",
+    "assets/img/modern/couple-02.jpg",
+    "assets/img/adat/adat-04.jpg",
+    "assets/img/adat/adat-05.jpg",
+    "assets/img/adat/adat-06.jpg"
+  ],
+  "heroPhoto": "assets/img/modern/hero-cover.jpg",
+  "groomPhoto": "assets/img/modern/groom-portrait.jpg",
+  "bridePhoto": "assets/img/modern/bride-portrait.jpg",
+  "couplePhoto": "assets/img/modern/couple-01.jpg",
+  "gift": {
+    "note": "Tanpa mengurangi rasa hormat, bagi yang ingin memberikan tanda kasih, dapat melalui:",
+    "accounts": [
+      { "bank": "BRI", "number": "010001116461504", "holder": "Aulia Dwi Agustin" },
+      { "bank": "BCA", "number": "7725826125", "holder": "Riyadi" }
+    ]
+  }
+}

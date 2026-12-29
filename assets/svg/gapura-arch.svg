@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" fill="none" preserveAspectRatio="none">
+  <path d="M10 420 V140 C10 60 80 10 160 10 C240 10 310 60 310 140 V420"
+        stroke="#c9a646" stroke-width="3"/>
+  <path d="M26 420 V144 C26 72 86 26 160 26 C234 26 294 72 294 144 V420"
+        stroke="#c9a646" stroke-width="1.4" opacity="0.8"/>
+  <path d="M10 140 C10 60 80 10 160 10 C240 10 310 60 310 140"
+        stroke="#c9a646" stroke-width="3"/>
+  <!-- roof finial -->
+  <path d="M160 10 V-22 M146 -4 L160 -26 L174 -4" stroke="#c9a646" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- corner florals -->
+  <g stroke="#c9a646" stroke-width="1.4" fill="none" opacity="0.9">
+    <path d="M10 60 C-6 55 -10 40 2 30 C10 40 8 52 10 60 Z"/>
+    <path d="M310 60 C326 55 330 40 322 30 C314 40 316 52 310 60 Z"/>
+  </g>
+</svg>

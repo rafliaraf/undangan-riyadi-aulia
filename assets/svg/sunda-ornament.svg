@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
+  <path d="M20 30 H92 M148 30 H220" stroke="#c9a646" stroke-width="1" opacity="0.6"/>
+  <!-- Center Sundanese floral diamond motif -->
+  <path d="M120 12 L132 30 L120 48 L108 30 Z" stroke="#c9a646" stroke-width="1.3" fill="none"/>
+  <circle cx="120" cy="30" r="4" fill="#c9a646" opacity="0.85"/>
+  <circle cx="96" cy="30" r="2" fill="#ddc37a"/>
+  <circle cx="144" cy="30" r="2" fill="#ddc37a"/>
+</svg>
