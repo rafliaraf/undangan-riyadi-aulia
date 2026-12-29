@@ -672,3 +672,50 @@ section > *, .footer > * {
 }
 .lightbox__nav--prev { left: 1rem; }
 .lightbox__nav--next { right: 1rem; }
+
+/* ================= UCAPAN & DOA CARDS ================= */
+.ucapan__list {
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.ucapan__card {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(143, 138, 106, 0.35);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  text-align: left;
+}
+.ucapan__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+.ucapan__name {
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--army);
+}
+.ucapan__badge {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ucapan__badge--hadir {
+  background: var(--army);
+  color: var(--cream);
+}
+.ucapan__badge--tidak {
+  background: rgba(143, 138, 106, 0.25);
+  color: var(--ink);
+}
+.ucapan__msg {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ink);
+}

@@ -123,8 +123,65 @@ function copyToClipboard(text, btn) {
 
 // ---- Buka Undangan (ditangani di initAestheticMotionAndMusic) ----
 
-// ---- RSVP form: placeholder submit (nanti: kirim ke Google Apps Script endpoint) ----
-document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+// ---- RSVP & Ucapan & Doa (siap Google Sheets + fallback localStorage) ----
+const RSVP_API_URL = ''; // Isi dengan URL Web App Google Apps Script jika sudah dibuat
+const RSVP_STORAGE_KEY = 'rsvp_riyadi_aulia';
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderUcapan(items) {
+  const list = document.getElementById('ucapanList');
+  if (!list) return;
+  if (!items || !items.length) {
+    list.innerHTML = '<p class="ucapan__empty">Jadilah yang pertama mengirimkan ucapan &amp; doa 💌</p>';
+    return;
+  }
+  list.innerHTML = items.map((item) => {
+    const isHadir = item.kehadiran === 'hadir';
+    const badgeText = isHadir ? 'Hadir' : 'Berhalangan Hadir';
+    const badgeClass = isHadir ? 'ucapan__badge--hadir' : 'ucapan__badge--tidak';
+    return `
+      <div class="ucapan__card">
+        <div class="ucapan__header">
+          <strong class="ucapan__name">${escapeHtml(item.nama)}</strong>
+          <span class="ucapan__badge ${badgeClass}">${badgeText}</span>
+        </div>
+        ${item.pesan ? `<p class="ucapan__msg">${escapeHtml(item.pesan)}</p>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+async function loadUcapan() {
+  if (RSVP_API_URL) {
+    try {
+      const res = await fetch(RSVP_API_URL);
+      const data = await res.json();
+      if (Array.isArray(data)) {
+        renderUcapan(data.slice().reverse());
+        return;
+      }
+    } catch (err) {
+      console.error('Gagal memuat ucapan dari Google Sheets:', err);
+    }
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(RSVP_STORAGE_KEY) || '[]');
+    renderUcapan(saved);
+  } catch {
+    renderUcapan([]);
+  }
+}
+
+loadUcapan();
+
+document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target;
   const btn = document.getElementById('rsvpSubmit');
@@ -136,17 +193,35 @@ document.getElementById('rsvpForm').addEventListener('submit', (e) => {
   btn.textContent = 'Mengirim...';
   if (statusEl) statusEl.hidden = true;
 
-  setTimeout(() => {
-    console.log('RSVP submitted (placeholder):', payload);
-    btn.disabled = false;
-    btn.textContent = 'Kirim';
-    if (statusEl) {
-      statusEl.textContent = 'Terima kasih! Konfirmasi kehadiran Anda telah tercatat.';
-      statusEl.hidden = false;
+  if (RSVP_API_URL) {
+    try {
+      await fetch(RSVP_API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {
+      console.error('Gagal kirim ke Google Sheets:', err);
     }
-    form.reset();
-  }, 500);
-  // TODO: ganti dengan fetch() ke Google Apps Script Web App URL yang nulis ke Google Sheets
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(RSVP_STORAGE_KEY) || '[]');
+    saved.unshift(payload);
+    localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(saved));
+    renderUcapan(saved);
+  } catch (err) {
+    console.error(err);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Kirim';
+  if (statusEl) {
+    statusEl.textContent = 'Terima kasih! Konfirmasi kehadiran Anda telah tercatat.';
+    statusEl.hidden = false;
+  }
+  form.reset();
 });
 
 // ============================================================
