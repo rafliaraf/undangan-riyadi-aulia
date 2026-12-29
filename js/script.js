@@ -124,7 +124,7 @@ function copyToClipboard(text, btn) {
 // ---- Buka Undangan (ditangani di initAestheticMotionAndMusic) ----
 
 // ---- RSVP & Ucapan & Doa (siap Google Sheets + fallback localStorage) ----
-const RSVP_API_URL = 'https://script.google.com/macros/s/AKfycbxlU1FIGPvTYK1QBECfHQWbVeKjEX9frXLDbA-vBCH1/exec';
+const RSVP_API_URL = 'https://script.google.com/macros/s/AKfycbx2dlx3TDycLq7WXdkf51ArPb0wC6jcEBThwp3rL2kAQ8XQA4rG6gKAxxMoD20fg8ZEPA/exec';
 const RSVP_STORAGE_KEY = 'rsvp_riyadi_aulia';
 
 function escapeHtml(str) {
