@@ -122,13 +122,7 @@ function copyToClipboard(text, btn) {
   });
 }
 
-// ---- Buka Undangan ----
-document.getElementById('btnOpen').addEventListener('click', () => {
-  document.getElementById('cover').style.display = 'none';
-  const main = document.getElementById('mainContent');
-  main.hidden = false;
-  document.body.style.overflow = 'auto';
-});
+// ---- Buka Undangan (ditangani di initAestheticMotionAndMusic) ----
 
 // ---- RSVP form: placeholder submit (nanti: kirim ke Google Apps Script endpoint) ----
 document.getElementById('rsvpForm').addEventListener('submit', (e) => {
@@ -256,16 +250,20 @@ document.getElementById('rsvpForm').addEventListener('submit', (e) => {
 
   if (btnOpen && cover && mainContent) {
     btnOpen.addEventListener('click', () => {
+      // Panggil startMusic() sinkron di dalam event klik agar diizinkan iOS Safari
+      startMusic();
       cover.classList.add('cover--closing');
+      mainContent.hidden = false;
+      if (musicToggle) musicToggle.hidden = false;
+      document.documentElement.style.overflowY = 'auto';
+      document.body.style.overflowY = 'auto';
+      const hero = document.getElementById('hero');
+      if (hero) hero.classList.add('reveal--visible');
+
       setTimeout(() => {
+        cover.style.display = 'none';
         cover.hidden = true;
-        mainContent.hidden = false;
-        if (musicToggle) musicToggle.hidden = false;
-        startMusic();
-        // Trigger hero reveal immediately
-        const hero = document.getElementById('hero');
-        if (hero) hero.classList.add('reveal--visible');
-      }, 600);
+      }, 450);
     });
   }
 })();
